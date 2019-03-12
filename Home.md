@@ -1,6 +1,8 @@
 Welcome to the pyconil-2019 wiki!
 
-Pages
+Various doc pages:
 
 * [deployment policy](https://github.com/Hamakor/pyconil-2019/wiki/Deployment-policy-(CFP-prod-server)) - CFP prod server.
+* [instructions](https://github.com/goodes/pretalx/wiki) for setting up a vm from scratch (old).
+
 
