@@ -5,7 +5,7 @@ We started by an installation whose structure is similar to what the `docker-com
 
 ## The pretalx-docker installation
 
-The [docker image](https://hub.docker.com/r/maxrink/pretalx-devel) is quite heavy. One reason for it is that it was designed to run several processes (including `nginx` and `supervisord`) in the same container. The `docker-compose` file also runs (in addition to the pretalx container) a redis server and a mysql server using their own images (connecting to the pretalx container via docker-compose network). Each of the 3 containers has its own data volume, which is bound to a subdirectory of a source tree (for the pretalx container, it also bind-mounts `conf/pretalx.cfg` to `/etc/pretalx/pretalx.cfg`, so it can be edited easily).
+The [docker image](https://hub.docker.com/r/maxrink/pretalx-devel) is quite heavy. One reason for it is that it was designed to run several processes (including `nginx` and `supervisord`) in the same container. The `docker-compose` file also runs (in addition to the pretalx container) a redis server and a mysql server using their own images (connecting to the pretalx container via docker-compose network). Each of the 3 containers has its own data volume, which is bound to a subdirectory of the source tree (for the pretalx container, it also bind-mounts `conf/pretalx.cfg` to `/etc/pretalx/pretalx.cfg`, so it can be edited easily).
 
 The pretalx container uses its data directory for django media, data and logs. The entrypoint command of the container fires [supervisord](http://supervisord.org/) which takes care of starting the other processes.
 * An `nginx` server serves port 80. '/' is forwarded to a unix domain socket (on which the gunicorn process listens).
