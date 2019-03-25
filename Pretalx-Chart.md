@@ -16,7 +16,7 @@ The pretalx container uses its data directory for django media, data and logs. T
 ## The Helm Chart
 
 Currently our [docker image](https://hub.docker.com/r/amitar/pretalx) is a minor [fork of pretalx-docker](https://github.com/AmitAronovitch/pretalx-docker) (the main difference is that our image uses release-tags of our own
-[pretalx fork](https://github.com/Hamakor/pretalx) rather than upstream releases. The design of the chart tried to be similar to the compose file of `pretalx-docker, so:
+[pretalx fork](https://github.com/Hamakor/pretalx) rather than upstream releases). The design of the chart tried to be similar to the compose file of `pretalx-docker, so:
 1. You should read the previous section to better understand this one.
 2. At some point, when the design changes, we would have to create our own dockerfiles from scratch (but they will be smaller and simpler).
 
