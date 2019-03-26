@@ -10,7 +10,7 @@ The [docker image](https://hub.docker.com/r/maxrink/pretalx-devel) is quite heav
 The pretalx container uses its data directory for django media, data and logs. The entrypoint command of the container fires [supervisord](http://supervisord.org/) which takes care of starting the other processes.
 * An `nginx` server serves port 80. '/' is forwarded to a unix domain socket (on which the gunicorn process listens).
   (It also serves directly `/media/` from the django media dir, and `/static/` from `static.dist` diretory in the source tree).
-* `gunicorn` (with `2 x nproc` workers) serves the pretalx `wsgi` on the unix domain socket. It is configured to use the mysql server for the model, and redis for celery. Also uses db 0 on the celery server for cache.
+* `gunicorn` (with `2 x nproc` workers) serves the pretalx `wsgi` on the unix domain socket. It is configured to use the mysql server for the model, and redis for celery. Also uses db 0 on the redis server for cache.
 * `celery` worker (uses db 1 and 2 on the redis server for broker and backend)
 
 ## The Helm Chart
